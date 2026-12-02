@@ -8,7 +8,7 @@ and prints, every 30 min, each zone's temperature, damper position and reheat, p
 temperature. A set point change should move its own zone; the other zones only through the shared
 supply air temperature and the mixed return air.
 
-    python test_setpoints.py      (or double-click ..\\test_setpoints.bat)
+    python test_setpoints.py
 """
 import csv
 from pathlib import Path

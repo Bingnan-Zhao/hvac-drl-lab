@@ -38,7 +38,7 @@ HOURS_OCC = (8, 18)                       # comfort is evaluated 08:00-18:00 (af
 
 DT_CONTROL = 3600.0
 DT_COMM = 600.0                           # sub-step for energy, cost and outputs
-# FMU numerics (see DESIGN_MEMO.md, "Numerical robustness"): new instance at every reset, communication
+# FMU numerics (see README, "Notes and limitations"): new instance at every reset, communication
 # steps of at most 10 s inside each sub-step, solver tolerance 1e-6.
 FMU_COMM_STEP = 10.0
 FMU_TOLERANCE = 1e-6

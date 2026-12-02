@@ -4,7 +4,7 @@ Runs the plant FMU (fmu/VizCase05.fmu) with fmpy, applies the supply air strateg
 browser (fixed set point, ASHRAE G36 reset or the trained DRL agent) and streams the plant state
 to the page over a WebSocket. The page itself is served over HTTP from ../web.
 
-    python server.py            (or double-click ../start.bat)
+    python server.py
     http://127.0.0.1:8765        viewer
     ws://127.0.0.1:8766          data stream
 """

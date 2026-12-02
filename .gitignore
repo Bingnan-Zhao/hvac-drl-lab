@@ -3,15 +3,15 @@
 # published. Local build / validation tools stay on the dev machine.
 # ---------------------------------------------------------------
 
-# Local helper scripts (Windows batch wrappers, Dymola automation)
+# Local helper scripts (Windows batch wrappers, model build automation)
 *.bat
 cases/*/run_all.py
 cases/*/evaluate.py
 cases/*/validate_vs_modelica.py
-common/hvacdrl/dymola_mat.py
+common/hvacdrl/*_mat.py
 
-# Dymola working files and replay data (the FMU is published in cases/*/fmu/)
-cases/*/dymola_out/
+# Modelica tool working files and replay data (the FMU is published in cases/*/fmu/)
+cases/*/*_out/
 modelica/HVACDRL/Resources/replay/
 *.mat
 dsin.txt

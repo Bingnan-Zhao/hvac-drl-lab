@@ -4,7 +4,7 @@ Runs the plant FMU for two days in summer and two days in winter under each supp
 (G36 reset, fixed 13 degC, DRL agent) with the default zone settings, and saves every frame
 (10 min of simulated time apart) to ../demo/demo_data.json. The demo page plays these back.
 
-    python record_demo.py        (or double-click ..\\record_demo.bat)
+    python record_demo.py
 """
 import json
 import time
