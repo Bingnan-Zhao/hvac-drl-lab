@@ -53,7 +53,12 @@ cases/*/fmu_speedtest*
 cases/*/DESIGN_MEMO.md
 cases/*/design.py
 
+# Case 06 local outputs
+cases/*/results/speedtest_*.csv
+cases/*/results/*_log.txt
+cases/06-pv-chilled-water-storage/results/case06_summer_week.png
+cases/06-pv-chilled-water-storage/figures/modelica_AirSystem.png
+cases/06-pv-chilled-water-storage/figures/modelica_Zone.png
 
-# Case 06: work in progress, not published yet (delete these lines to publish it)
-cases/06-pv-chilled-water-storage/
-modelica/HVACDRL/Case06/
+# Case 06 results before the FMU fixes of Dec 2026 (kept locally only)
+cases/*/results_v1_old_fmu/
