@@ -57,8 +57,6 @@ cases/*/design.py
 cases/*/results/speedtest_*.csv
 cases/*/results/*_log.txt
 cases/06-pv-chilled-water-storage/results/case06_summer_week.png
-cases/06-pv-chilled-water-storage/figures/modelica_AirSystem.png
-cases/06-pv-chilled-water-storage/figures/modelica_Zone.png
 
 # Case 06 results before the FMU fixes of Dec 2026 (kept locally only)
 cases/*/results_v1_old_fmu/

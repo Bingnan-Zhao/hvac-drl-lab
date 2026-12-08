@@ -1,7 +1,7 @@
 # Case 06 — Chilled water storage with rooftop PV under a flat tariff
 
 **With rooftop solar on the roof, when should a building charge its chilled water tank?**
-A new two-storey Brisbane office has about 117 kWp of PV on the roof, two air-cooled
+A simulated two-storey office in Brisbane has about 117 kWp of PV on the roof, two air-cooled
 chillers and a 40 m³ stratified chilled water tank. Electricity costs the same all day
 (0.2894 AUD/kWh), but PV sent to the grid earns only 0.036 AUD/kWh. Every hour a soft
 actor-critic (SAC) agent decides whether to charge or discharge the tank. It is trained
@@ -24,7 +24,7 @@ feed-in tariff is raised to 0.06 AUD/kWh.
 
 | | |
 |---|---|
-| Building | New two-storey office, 40 × 25 m (2 000 m²), Brisbane; five zones (north, south, east, west, core; the two floors of each orientation are combined); Low-E double glazing, north shading; occupied on weekdays, AHU on 06:00–18:00 |
+| Building | Simulated two-storey office (not a real building), 40 × 25 m (2 000 m²), Brisbane; five zones (north, south, east, west, core; the two floors of each orientation are combined); Low-E double glazing, north shading; occupied on weekdays, AHU on 06:00–18:00 |
 | Air side | One AHU (wet coil 150 kW, variable-speed fan 7.5 kg/s) and five VAV boxes with electric reheat; supply air temperature reset as in ASHRAE Guideline 36 |
 | Chiller plant | 2 × 60 kW air-cooled chillers (York YCAL performance curves scaled to 60 kW), one variable-speed primary pump each; constant-head secondary pump |
 | Storage | 40 m³ stratified tank (`Buildings.Fluid.Storage.Stratified`, 10 layers, outdoors), 6/12 °C, about 280 kWh, a quarter of a hot day's cooling; it is also the decoupler between the primary and secondary loops |
@@ -60,7 +60,15 @@ feed-in tariff is raised to 0.06 AUD/kWh.
 |---|
 | ![Plant](figures/modelica_Plant.png) |
 
-The air side `HVACDRL.Case06.AirSystem` reuses the VAV box and the Guideline 36 reset of
+| `HVACDRL.Case06.AirSystem` (AHU, five VAV boxes, five zones, Guideline 36 reset) |
+|---|
+| ![AirSystem](figures/modelica_AirSystem.png) |
+
+| `HVACDRL.Case06.Zone` (one MixedAir zone with internal gains and sensors) |
+|---|
+| ![Zone](figures/modelica_Zone.png) |
+
+The air side reuses the VAV box and the Guideline 36 reset of
 [Case 05](../05-vav-g36/), extended to five zones.
 
 **Input.** One tank command `yTan` (−1 to 1).
@@ -93,7 +101,7 @@ temperature.
 
 | | |
 |---|---|
-| Plant in the loop | The coupled FMU (FMI 2.0 co-simulation) via fmpy, 10 min communication step |
+| Plant in the loop | The coupled FMU (FMI 2.0 co-simulation) via fmpy; each hour is run as six 10-min sub-steps, each with 10-s communication steps |
 | Decision step | 1 h, all 168 hours of the week |
 | Action (1, continuous) | Tank command −1 (full discharge) to +1 (full charge); ignored when charging a full or discharging an empty tank |
 | Observation (24) | Hour of day (sin/cos); working day; hours until the AHU starts; occupied; outdoor temperature now and mean of the next 6 h; solar irradiance now and in 1, 2, 3 and 6 h; state of charge; tank top and bottom temperatures; grid, PV, building power and coil load in the last hour; chillers on; highest zone temperature; chilled water supply temperature; previous action; time left in the week |
@@ -155,11 +163,11 @@ from a quasi-steady model and loses money on one day of the summer week (Thursda
 −7.3 AUD), and it charges on Saturday like the rule. The fair reading is that the agent
 reaches the level of the near-optimal reference.
 
-**Higher feed-in tariff.** At 0.06 AUD/kWh, storing PV is worth less, and every
-controller saves 2–7 AUD per week less. The agent, trained at 0.036 AUD/kWh and not
-retrained, saves 32.4 and 30.5 AUD (97 % and 102 % of perfect foresight, which is
-re-solved for the new price); the PV-surplus rule 18.3 and 19.5; night charging still
-costs more than no storage.
+**Higher feed-in tariff.** At 0.06 AUD/kWh, storing PV is worth less, and the rule,
+the agent and perfect foresight save 3–4 AUD per week less. The agent, trained at
+0.036 AUD/kWh and not retrained, saves 32.4 and 30.5 AUD (97 % and 102 % of perfect
+foresight, which is re-solved for the new price); the PV-surplus rule 22.0 and 18.6;
+night charging still costs more than no storage.
 
 ![Training](results/fig_training.png)
 

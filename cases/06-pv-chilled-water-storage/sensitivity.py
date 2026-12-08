@@ -16,7 +16,7 @@ from stable_baselines3 import SAC
 import config
 import oracle
 from env import TankEnv
-from rules import PVSurplus, TimeWindows, kpis, no_tank, rollout
+from rules import TimeWindows, kpis, no_tank, rollout, tuned_pv_rule
 
 
 def main():
@@ -25,7 +25,7 @@ def main():
     config.TANK_END_VALUE = price / config.COP_REF        # read by env.end_value
     tag = f"{price:.3f}".replace(".", "p")
     w = config.load_weather()
-    pv_rule = PVSurplus(import_kW=5.0, gain=2.0)          # parameters tuned at 0.036 AUD/kWh (benchmarks.py)
+    pv_rule = tuned_pv_rule()          # parameters tuned at 0.036 AUD/kWh (benchmarks.py, results/pv_rule_tuning.csv)
     agents = {}
     for path in sorted(glob.glob(str(config.RESULTS_DIR / "sac_case06_seed*.zip"))):
         seed = path.split("seed")[-1].split(".")[0]

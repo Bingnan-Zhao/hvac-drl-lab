@@ -12,7 +12,7 @@ import argparse
 
 import config
 from env import TankEnv
-from rules import PVSurplus, TimeWindows, kpis, no_tank, rollout
+from rules import TimeWindows, kpis, no_tank, rollout, tuned_pv_rule
 
 
 def main():
@@ -28,11 +28,11 @@ def main():
         model = SAC.load(args.model, device="cpu")
         policy = lambda e, o: model.predict(o, deterministic=True)[0][0]  # noqa: E731
     else:
-        policy = {"pv": PVSurplus(import_kW=5.0, gain=2.0), "night": TimeWindows(), "none": no_tank}[args.policy]
+        policy = {"pv": tuned_pv_rule(), "night": TimeWindows(), "none": no_tank}[args.policy]
     df = rollout(env, policy)
     k = kpis(df, env)
     env.close()
-    print(f"policy: {args.policy}, start day {args.start_day}")
+    print(f"policy: {args.policy} {policy if args.policy != 'sac' else ''}, start day {args.start_day}")
     for name, v in k.items():
         print(f"{name:>22s}: {v:10.2f}")
     day = df[(df.day == df.day.iloc[0] + 1)]   # Monday

@@ -38,6 +38,19 @@ class PVSurplus:
         return 0.0
 
 
+def tuned_pv_rule():
+    """PV-surplus rule with the parameters chosen by benchmarks.py on the validation weeks
+    (results/pv_rule_tuning.csv); falls back to import_kW=5, gain=2 if the file is missing."""
+    import csv
+    import config
+    f = config.RESULTS_DIR / "pv_rule_tuning.csv"
+    if not f.exists():
+        return PVSurplus(import_kW=5.0, gain=2.0)
+    rows = list(csv.DictReader(open(f)))
+    best = max(rows, key=lambda r: float(r["saving_val_AUD"]))
+    return PVSurplus(import_kW=float(best["import_kW"]), gain=float(best["gain"]))
+
+
 @dataclass
 class TimeWindows:
     """Charge in a fixed window (weekdays and Sunday, before the AHU starts), discharge in a fixed afternoon window."""
